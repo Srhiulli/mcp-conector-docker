@@ -1,0 +1,39 @@
+services:
+  mcp-figma:
+    build:
+      context: ./mcp-figma
+      dockerfile: Dockerfile
+    container_name: mcp-figma
+    environment:
+      - FIGMA_API_KEY=${FIGMA_API_KEY}
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+
+  mcp-jira:
+    build:
+      context: ./mcp-jira
+      dockerfile: Dockerfile
+    container_name: mcp-jira
+    environment:
+      - ATLASSIAN_SITE_URL=${ATLASSIAN_SITE_URL}
+      - ATLASSIAN_USER_EMAIL=${ATLASSIAN_USER_EMAIL}
+      - ATLASSIAN_API_TOKEN=${ATLASSIAN_API_TOKEN}
+    ports:
+      - "127.0.0.1:3001:3001"
+    restart: unless-stopped
+
+  mcp-jam:
+    build:
+      context: ./mcp-jam
+      dockerfile: Dockerfile
+    container_name: mcp-jam
+    ports:
+      - "127.0.0.1:3002:3002"
+      - "127.0.0.1:8943:8943"
+    volumes:
+      - jam-auth:/home/mcp/.mcp-auth
+    restart: unless-stopped
+
+volumes:
+  jam-auth:
